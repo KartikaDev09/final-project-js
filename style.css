@@ -628,10 +628,6 @@ main {
   visibility: hidden;
 }
 
-
-
-
-
 .feature__header {
   display: flex;
   justify-content: space-evenly;
@@ -651,9 +647,7 @@ main {
   z-index: 100;
 }
 
-.feature__header-title {
-  
-}
+
 
 /* Feature Search */
 .feature__search-form--group {

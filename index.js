@@ -245,3 +245,18 @@ document.getElementById('resetButton').addEventListener('click', () => {
   document.getElementById('modal__signIn-form').reset();
   console.log("form has been reset");
 });
+
+// this part target the close X icon to close overlay .feature__modal-exist
+const featureOverlay = document.querySelector(".feature__overlay");
+const closeButton = document.querySelector(".feature__modal-exit");
+console.log(closeButton);
+console.log(featureOverlay);
+document.addEventListener('click',(event) => {
+  if(event.target.closest(".feature__modal-exit")) {
+   document.querySelectorAll('.feature__search-form').forEach(form => {
+    form.reset();
+   });
+
+  isFeatureModalOpen = false;
+  document.body.classList.remove('featureModal--open')
+}});
