@@ -149,8 +149,6 @@ function renderFeatureMovies(movies) {
   `).join("");
 }
 
-
-
 // SORTING FEATURE MOVIE 2026
 
 featureSortSelect.addEventListener('change', (e) => {
@@ -254,7 +252,7 @@ function checkEmail() {
         loading.classList.remove("modal__overlay--visible");
       }
     }, 1000);
-    
+ 
     
 }
 
@@ -285,6 +283,7 @@ document.getElementById('resetButton').addEventListener('click', () => {
 });
 
 // this part target the close X icon to close overlay .feature__modal-exist
+
 const featureOverlay = document.querySelector(".feature__overlay");
 const closeButton = document.querySelector(".feature__modal-exit");
 console.log(closeButton);
@@ -293,6 +292,7 @@ document.addEventListener('click',(event) => {
   if(event.target.closest(".feature__modal-exit")) {
    document.querySelectorAll('.feature__search-form').forEach(form => {
     form.reset();
+   
    });
 
   isFeatureModalOpen = false;
