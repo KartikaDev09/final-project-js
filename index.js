@@ -282,17 +282,19 @@ document.getElementById('resetButton').addEventListener('click', () => {
   console.log("form has been reset");
 });
 
-// this part target the close X icon to close overlay .feature__modal-exist
+//THIS PART TARGET THE CLOSE X ICON (.FEATURE__MODAL-EXIT) ON FEATURE__OVERLAY. CLEAR OUT THE featureGrid, featureResultsInfo &  featureSearchForm.
+// THE ORIGINAL HTML STORED IN featureGridDefault & resultsInfoDefault
 
-const featureOverlay = document.querySelector(".feature__overlay");
-const closeButton = document.querySelector(".feature__modal-exit");
-console.log(closeButton);
-console.log(featureOverlay);
+
+const featureGridDefault = document.querySelector("#featureGrid").innerHTML;
+const resultsInfoDefault = document.querySelector("#featureResultsInfo").innerHTML;
 document.addEventListener('click',(event) => {
   if(event.target.closest(".feature__modal-exit")) {
    document.querySelectorAll('.feature__search-form').forEach(form => {
     form.reset();
-   
+  featureGrid.innerHTML = featureGridDefault;
+  featureResultsInfo.innerHTML = resultsInfoDefault;
+  
    });
 
   isFeatureModalOpen = false;
