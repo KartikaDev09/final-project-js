@@ -12,13 +12,14 @@ const featureSearchForm = document.querySelector("#featureSearchForm");
 const featureSearchInput = document.querySelector("#featureSearchInput");
 const featureSortSelect = document.querySelector("#featureSortSelect")
 const featureResultsInfo = document.querySelector("#featureResultsInfo")
+const featureErrorPage = document.querySelector(".featureResultsInfo__errorPage")
 
 // Edit Search button to reload page on error page
 document.querySelector('.resultsInfo__errorPage--btn').addEventListener('click', () => {
   window.location.reload();
 });
 
-
+// event listener
 let currentMovies = []
 // Search movies
 searchForm.addEventListener("submit", (event) => {
@@ -109,6 +110,12 @@ function sortMovies(sortType) {
 
 
 // THIS PART FOR FETCHING F E A T U R E   M O V I E S   2 0 2 6
+// Edit Search button to reload page on error page
+document.querySelector('.featureResultsInfo__errorPage--btn').addEventListener('click', () => {
+  window.location.reload();
+});
+
+// EVENT LISTENER
 let featureCurrentMovies = [];
 
 featureSearchForm.addEventListener("submit", (e) => {
@@ -130,11 +137,12 @@ async function getFeatureMovies(featureSearchTerm) {
     featureCurrentMovies = data.Search;
     featureResultsInfo.textContent = `Showing: ${featureSearchTerm}`;
     featureSortSelect.value = 'default';
+    featureErrorPage.style.display = "none";
     renderFeatureMovies(featureCurrentMovies);
   } else {
     resultsInfo.textContent = `Showing: ${featureSearchTerm}`;
-    moviesGrid.innerHTML = '<p></p>';
-    errorPage.style.display = "block";
+    featureGrid.innerHTML = '<p></p>';
+    featureErrorPage.style.display = "block";
     featureCurrentMovies = [];
   }
 }
@@ -289,6 +297,8 @@ document.getElementById('resetButton').addEventListener('click', () => {
 const featureGridDefault = document.querySelector("#featureGrid").innerHTML;
 const resultsInfoDefault = document.querySelector("#featureResultsInfo").innerHTML;
 const sortSelectDefault = document.querySelector("#featureSortSelect").innerHTML
+// const errorPageDefault = document.querySelector("#featureErrorPage").innerHTML
+
 document.addEventListener('click',(event) => {
   if(event.target.closest(".feature__modal-exit")) {
    document.querySelectorAll('.feature__search-form').forEach(form => {
@@ -296,6 +306,8 @@ document.addEventListener('click',(event) => {
   featureGrid.innerHTML = featureGridDefault;
   featureResultsInfo.innerHTML = resultsInfoDefault;
   featureSortSelect.innerHTML = sortSelectDefault;
+  // featureErrorPage.innerHTML = errorPageDefault;
+  
   
    });
 

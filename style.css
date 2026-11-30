@@ -756,6 +756,40 @@ main {
   color: #666;
 }
 
+/* FEATURE 2026 - ERROR PAGE - when user misstyped/movie not available */
+.featureResultsInfo__errorPage {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+  max-height: 720px;
+  max-width: 720px;
+  padding: 24px;
+  display: none;
+}
+
+.featureResultsInfo__errorPage--btn {
+  margin-left: 40%;
+  width: 144px;
+  height: 40px;
+  border-radius: 25%;
+}
+
+.featureResultsInfo__errorPage--para {
+  margin-top: 80px;
+}
+
+.featureResultsInfo__errorPage--img-wrapper {
+  padding: 20px;
+}
+
+.featureResultsInfo__errorPage--img {
+  width: 100%;
+  max-width: 720px;
+  border-radius: 25%;
+}
+
 
 
 /* FOOTER */
