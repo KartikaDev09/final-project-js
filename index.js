@@ -110,7 +110,7 @@ function sortMovies(sortType) {
 
 
 // THIS PART FOR FETCHING F E A T U R E   M O V I E S   2 0 2 6
-// Edit Search button to reload page on error page
+// Edit Search button on error page to reload page 
 document.querySelector('.featureResultsInfo__errorPage--btn').addEventListener('click', () => {
   window.location.reload();
 });

@@ -200,7 +200,9 @@ main {
   align-items: center;
   max-width: 1200px;
   margin: -20px auto 20px;
+  
 }
+
 /* line 201 - 231 is for the error page when user misstyped/movie not available */
 .resultsInfo__errorPage {
   position: absolute;
@@ -822,9 +824,44 @@ footer {
   }
 }
 
+@media (max-width: 630px) {
+  .feature__search-form--input {
+    width: 224px;
+  }
+
+  .feature__header {
+    gap: 15px;
+  }
+
+  .feature__header-title {
+    font-size: 18px;
+  }
+
+  .modal__signIn {
+  position: absolute;
+  top: 95%;
+  }
+
+  .modal__joinIn {
+  position: absolute;
+  top: 95%;
+  }
+
+}
+
 @media (max-width: 480px) {
   .cta__row {
     flex-direction: column;
   }
+
+  .feature__search-form--input {
+    width: 176px;
+  }
+
+  #featureSortSelect {
+    width: 72px;
+  }
+
+  
 }
 
