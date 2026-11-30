@@ -140,7 +140,7 @@ async function getFeatureMovies(featureSearchTerm) {
     featureErrorPage.style.display = "none";
     renderFeatureMovies(featureCurrentMovies);
   } else {
-    resultsInfo.textContent = `Showing: ${featureSearchTerm}`;
+    featureResultsInfo.textContent = `Showing: ${featureSearchTerm}`;
     featureGrid.innerHTML = '<p></p>';
     featureErrorPage.style.display = "block";
     featureCurrentMovies = [];

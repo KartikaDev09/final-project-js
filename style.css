@@ -191,8 +191,21 @@ nav:has(.search-form__input:hover) {
 main {
   padding: 20px;
   min-height: 96vh;
+  /* position: relative; */
   /* min-height at 100vh so higher zooms will not make site look bad */
 }
+
+/* .main__wrapper--bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #1c1d25;
+  opacity: 0;
+  transition: opacity 300ms ease, visibility 300ms ease;
+  
+} */
 
 .controls {
   display: flex;
@@ -432,8 +445,13 @@ main {
   overflow: hidden;
   background-color: darkolivegreen;
   color: #f0f0f0;
-  visibility: hidden;
+  visibility: hidden; 
   
+}
+
+body.modal--joinIn .main__wrapper-bg {
+  opacity: 1;
+  visibility: visible;
 }
 
 .modal__form {
