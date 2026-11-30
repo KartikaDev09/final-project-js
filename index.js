@@ -288,12 +288,14 @@ document.getElementById('resetButton').addEventListener('click', () => {
 
 const featureGridDefault = document.querySelector("#featureGrid").innerHTML;
 const resultsInfoDefault = document.querySelector("#featureResultsInfo").innerHTML;
+const sortSelectDefault = document.querySelector("#featureSortSelect").innerHTML
 document.addEventListener('click',(event) => {
   if(event.target.closest(".feature__modal-exit")) {
    document.querySelectorAll('.feature__search-form').forEach(form => {
     form.reset();
   featureGrid.innerHTML = featureGridDefault;
   featureResultsInfo.innerHTML = resultsInfoDefault;
+  featureSortSelect.innerHTML = sortSelectDefault;
   
    });
 
