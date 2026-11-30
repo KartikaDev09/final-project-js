@@ -63,7 +63,7 @@
           </div>
         </div>
         <div class="feature__btn--wrapper">
-          <button id="featureBtn" class="btn feature__btn" type="button" onclick="toggleFeatureModal()">2026 Feature Moview</button>
+          <button id="featureBtn" class="btn feature__btn" type="button" onclick="toggleFeatureModal()">2026 Feature Movies</button>
         </div>
         <div>
           <label id="sortSelectLabel" for="sortSelect">Sort:</label>
@@ -253,12 +253,14 @@
           <div class="feature__filter-sort">
             <select id="featureSortSelect">
               <option value="default">Sort By</option>
+              <option value="default">Default</option>
               <option value="aToZ">A to Z</option>
               <option value="zToA">Z to A</option>
             </select>
           </div>
           <i class="fas fa-times feature__modal-exit click" title="Close"></i>
         </header>
+        <p id="featureResultsInfo" class="featureResultsInfo"><span>Showing: </span>2026 Movies</p>
         <div class="feature__grid" id="featureGrid">
           <div class="feature-card">
             <img

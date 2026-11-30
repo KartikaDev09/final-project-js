@@ -7,8 +7,13 @@ const errorPage = document.querySelector(".resultsInfo__errorPage")
 const cta = document.querySelector("#cta")
 const modal = document.querySelector("#modal")
 const featureModal = document.querySelector("#featureMovies");
+const featureGrid = document.querySelector("#featureGrid");
+const featureSearchForm = document.querySelector("#featureSearchForm");
+const featureSearchInput = document.querySelector("#featureSearchInput");
+const featureSortSelect = document.querySelector("#featureSortSelect")
+const featureResultsInfo = document.querySelector("#featureResultsInfo")
 
-// Edit Search button to reload page
+// Edit Search button to reload page on error page
 document.querySelector('.resultsInfo__errorPage--btn').addEventListener('click', () => {
   window.location.reload();
 });
@@ -40,7 +45,7 @@ function showSkeletons() {
 // fetch movies from API 
 async function getMovies(searchTerm) {
     showSkeletons();
-  const response = await fetch(`https://www.omdbapi.com/?apikey=${API_KEY}&s=${searchTerm}`);
+  const response = await fetch(`https://www.omdbapi.com/?apikey=${API_KEY}&s=${encodeURIComponent(searchTerm)}`);
   const data = await response.json();
 
   if (data.Response === 'True') {
@@ -103,18 +108,39 @@ function sortMovies(sortType) {
 }
 
 
-// this part is for Feature movies
-async function getFeatureMovies(searchTerm) {
-  const response = await fetch(
-    `https://www.omdbapi.com/?apikey=${API_KEY}&s=${encodeURIComponent(searchTerm)}&y=2026&type=movie`
-  );
+// THIS PART FOR FETCHING F E A T U R E   M O V I E S   2 0 2 6
+let featureCurrentMovies = [];
 
+featureSearchForm.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const featureSearchTerm = featureSearchInput.value.trim();
+  if (featureSearchTerm) {
+  getFeatureMovies(featureSearchTerm);
+  }
+});
+
+// FETCH FEATURE 2026 MOVIES FROM API
+async function getFeatureMovies(featureSearchTerm) {
+  const response = await fetch(
+    `https://www.omdbapi.com/?apikey=${API_KEY}&s=${encodeURIComponent(featureSearchTerm)}&y=2026&type=movie`
+  );
   const data = await response.json();
-  renderFeatureMovies(data.Search || []);
+
+  if(data.Response === 'True') {
+    featureCurrentMovies = data.Search;
+    featureResultsInfo.textContent = `Showing: ${featureSearchTerm}`;
+    featureSortSelect.value = 'default';
+    renderFeatureMovies(featureCurrentMovies);
+  } else {
+    resultsInfo.textContent = `Showing: ${featureSearchTerm}`;
+    moviesGrid.innerHTML = '<p></p>';
+    errorPage.style.display = "block";
+    featureCurrentMovies = [];
+  }
 }
 
 function renderFeatureMovies(movies) {
-  document.querySelector("#featureGrid").innerHTML = movies.map(movie => `
+  featureGrid.innerHTML = movies.map(movie => `
     <div class="feature-card">
       <img class="feature-card__img" src="${movie.Poster}" alt="${movie.Title}">
       <h2>${movie.Title}</h2>
@@ -123,12 +149,24 @@ function renderFeatureMovies(movies) {
   `).join("");
 }
 
-document.querySelector("#featureSearchForm").addEventListener("submit", e => {
-  e.preventDefault();
-  getFeatureMovies(document.querySelector("#featureSearchInput").value.trim());
-});
 
 
+// SORTING FEATURE MOVIE 2026
+
+featureSortSelect.addEventListener('change', (e) => {
+  featureSortMovies(e.target.value);
+})
+function featureSortMovies(featureSortType) {
+  let featureSortedMovies = [...featureCurrentMovies];
+
+  if (featureSortType === "aToZ") {
+    featureSortedMovies.sort((a, b) => a.Title.localeCompare(b.Title));
+  } else if (featureSortType === "zToA") {
+    featureSortedMovies.sort((a, b) => b.Title.localeCompare(a.Title));
+}
+
+renderFeatureMovies(featureSortedMovies);
+}
 
 // this part is for modal joinIn & signIn 
 let isModalOpen = false;
@@ -259,4 +297,4 @@ document.addEventListener('click',(event) => {
 
   isFeatureModalOpen = false;
   document.body.classList.remove('featureModal--open')
-}});
+}})
