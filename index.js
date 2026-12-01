@@ -115,6 +115,12 @@ document.querySelector('.featureResultsInfo__errorPage--btn').addEventListener('
   window.location.reload();
 });
 
+// THIS PART FOR X CLOSE ICON TO RELOAD PAGE featureResultsInfo__errorPage
+const featureCloseButton = document.querySelector(".feature__modal-exit");
+featureCloseButton?.addEventListener("click", () => {
+  window.location.reload();
+});
+
 // EVENT LISTENER
 let featureCurrentMovies = [];
 
@@ -290,23 +296,25 @@ document.getElementById('resetButton').addEventListener('click', () => {
   console.log("form has been reset");
 });
 
+
+
 //THIS PART TARGET THE CLOSE X ICON (.FEATURE__MODAL-EXIT) ON FEATURE__OVERLAY. CLEAR OUT THE featureGrid, featureResultsInfo &  featureSearchForm.
 // THE ORIGINAL HTML STORED IN featureGridDefault & resultsInfoDefault
-
 
 const featureGridDefault = document.querySelector("#featureGrid").innerHTML;
 const resultsInfoDefault = document.querySelector("#featureResultsInfo").innerHTML;
 const sortSelectDefault = document.querySelector("#featureSortSelect").innerHTML
-// const errorPageDefault = document.querySelector("#featureErrorPage").innerHTML
+
 
 document.addEventListener('click',(event) => {
   if(event.target.closest(".feature__modal-exit")) {
    document.querySelectorAll('.feature__search-form').forEach(form => {
-    form.reset();
+    form.reset()
+  
+    ;
   featureGrid.innerHTML = featureGridDefault;
   featureResultsInfo.innerHTML = resultsInfoDefault;
-  featureSortSelect.innerHTML = sortSelectDefault;
-  // featureErrorPage.innerHTML = errorPageDefault;
+  featureSortSelect.innerHTML = sortSelectDefault; 
   
   
    });
