@@ -331,7 +331,8 @@ main {
   aspect-ratio: 2 / 3;
   background: linear-gradient(90deg, #e0e0e0 25%, #f0f0f0 50%, #e0e0e0 75%);
   background-size: 200% 100%;
-  animation: shimmer 1.5s infinite;
+  animation: shimmer 2.5s infinite;
+  
 }
 
 .movie-card__title--skeleton {
@@ -840,6 +841,10 @@ footer {
   .search-form__input {
     width: 320px;
   }
+
+  .feature__search-form--input {
+    width: 304px;
+  }
 }
 
 @media (max-width: 754px) {
@@ -851,6 +856,9 @@ footer {
     margin-top: 24px;
   }
 
+  .feature__search-form--input {
+    width: 240px;
+  }
 
 }
 

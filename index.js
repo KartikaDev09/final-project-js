@@ -21,7 +21,7 @@ document.querySelector('.resultsInfo__errorPage--btn').addEventListener('click',
 });
 
 // event listener
-let currentMovies = []
+let currentMovies = [];
 // Search movies
 searchForm.addEventListener("submit", (event) => {
   event.preventDefault();
@@ -60,7 +60,7 @@ async function getMovies(searchTerm) {
     
   } else {
     resultsInfo.textContent = `Showing: ${searchTerm}`;
-    moviesGrid.innerHTML = '<p></p>';
+    moviesGrid.innerHTML = "";
     errorPage.style.display = "block";
     cta.style.display = "none";
     modal.style.display = "none";
@@ -148,7 +148,7 @@ async function getFeatureMovies(featureSearchTerm) {
     renderFeatureMovies(featureCurrentMovies);
   } else {
     featureResultsInfo.textContent = `Showing: ${featureSearchTerm}`;
-    featureGrid.innerHTML = '<p></p>';
+    featureGrid.innerHTML = "";
     featureErrorPage.style.display = "block";
     featureCurrentMovies = [];
   }
