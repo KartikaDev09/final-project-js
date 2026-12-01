@@ -13,7 +13,7 @@ const featureSearchInput = document.querySelector("#featureSearchInput");
 const featureSortSelect = document.querySelector("#featureSortSelect")
 const featureResultsInfo = document.querySelector("#featureResultsInfo")
 const featureErrorPage = document.querySelector(".featureResultsInfo__errorPage")
-const loading = document.querySelector(".movie-loading");
+const loading = document.querySelector(".featureMovie-loading");
 
 // Edit Search button to reload page on error page
 document.querySelector('.resultsInfo__errorPage--btn').addEventListener('click', () => {
@@ -151,6 +151,7 @@ async function getFeatureMovies(featureSearchTerm) {
     featureResultsInfo.textContent = `Showing: ${featureSearchTerm}`;
     featureGrid.innerHTML = "";
     featureErrorPage.style.display = "block";
+    featureSortSelect.style.display = "none";
     featureCurrentMovies = [];
   }
   loading.classList.remove("is-visible");

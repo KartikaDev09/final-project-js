@@ -813,7 +813,7 @@ body.modal--joinIn .main__wrapper-bg {
 
 /* FEATURE MOVIE LOADING SPINNER */
 
-.movie-loading {
+.featureMovie-loading {
   display: none;
   justify-content: center;
   align-items: center;
@@ -821,7 +821,7 @@ body.modal--joinIn .main__wrapper-bg {
   padding: 32px;
 }
 
-.movie-loading.is-visible {
+.featureMovie-loading.is-visible {
   display: flex;
 }
 
