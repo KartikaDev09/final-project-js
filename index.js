@@ -135,7 +135,7 @@ featureSearchForm.addEventListener("submit", (e) => {
 
 // FETCH FEATURE 2026 MOVIES FROM API
 async function getFeatureMovies(featureSearchTerm) {
-  loading.classList.add("is-visible");
+  loading.classList.add("is-visible");  /* spinner feature movie loading. see related code line 157 & 16 */
   const response = await fetch(
     `https://www.omdbapi.com/?apikey=${API_KEY}&s=${encodeURIComponent(featureSearchTerm)}&y=2026&type=movie`
   );

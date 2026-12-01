@@ -20,19 +20,15 @@ p {
   font-weight: 700;
   font-size: 16px;
   border-radius: 15px;
-  
-  
 }
 
 .btn:hover {
-  background-color:olive
+  background-color: olive;
 }
 
 #accounts:hover {
   background-color: olive;
 }
-
-
 
 body {
   font-family: "Geist", sans-serif;
@@ -191,21 +187,8 @@ nav:has(.search-form__input:hover) {
 main {
   padding: 20px;
   min-height: 96vh;
-  /* position: relative; */
   /* min-height at 100vh so higher zooms will not make site look bad */
 }
-
-/* .main__wrapper--bg {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background-color: #1c1d25;
-  opacity: 0;
-  transition: opacity 300ms ease, visibility 300ms ease;
-  
-} */
 
 .controls {
   display: flex;
@@ -213,7 +196,6 @@ main {
   align-items: center;
   max-width: 1200px;
   margin: -20px auto 20px;
-  
 }
 
 /* line 201 - 231 is for the error page when user misstyped/movie not available */
@@ -259,7 +241,6 @@ main {
 }
 
 .movies-grid {
-  
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
   gap: 20px;
@@ -332,7 +313,6 @@ main {
   background: linear-gradient(90deg, #e0e0e0 25%, #f0f0f0 50%, #e0e0e0 75%);
   background-size: 200% 100%;
   animation: shimmer 2.5s infinite;
-  
 }
 
 .movie-card__title--skeleton {
@@ -387,7 +367,6 @@ main {
   width: 160px;
   height: calc(100% - 40px);
   border-radius: 500px;
-  
 }
 
 .joinIn__email {
@@ -428,10 +407,10 @@ main {
 
 /* MODAL SIGNIN & MODAL JOININ */
 
-.input[type=text], input[type=password] {
+.input[type="text"],
+input[type="password"] {
   display: inline-block;
   box-sizing: border-box;
-  
 }
 
 .modal__joinIn {
@@ -446,8 +425,7 @@ main {
   overflow: hidden;
   background-color: darkolivegreen;
   color: #f0f0f0;
-  visibility: hidden; 
-  
+  visibility: hidden;
 }
 
 body.modal--joinIn .main__wrapper-bg {
@@ -462,14 +440,12 @@ body.modal--joinIn .main__wrapper-bg {
   font-size: 16px;
   font-weight: 500;
   margin: 32px;
-
 }
 
 .modal__joinIn-title {
   margin-left: 32px;
   font-size: 18px;
   font-weight: 800;
-  
 }
 
 .modal__accounts-selection {
@@ -481,19 +457,16 @@ body.modal--joinIn .main__wrapper-bg {
 .modal__joinIn-btn {
   height: 48px;
   width: 160px;
-    
 }
 
 .modal__signIn-btn {
   height: 48px;
   width: 160px;
-  
 }
 
 .modal__reset-btn {
   height: 48px;
   width: 160px;
-  
 }
 
 .modal__psw {
@@ -502,7 +475,6 @@ body.modal--joinIn .main__wrapper-bg {
 
 .modal__signIn--reset-btn {
   margin-left: 32px;
-    
 }
 
 #accounts {
@@ -516,14 +488,12 @@ body.modal--joinIn .main__wrapper-bg {
   box-shadow: 0 20px 80px rgb(0, 0, 0, 0.55);
 }
 
-
-
 .modal__signIn {
   position: absolute;
   top: 33%;
   left: 50%;
-  transform: translate(-50%, -50%);  
-  height: 500px;  
+  transform: translate(-50%, -50%);
+  height: 500px;
   border-radius: 20px;
   overflow: hidden;
   background-color: darkolivegreen;
@@ -531,14 +501,12 @@ body.modal--joinIn .main__wrapper-bg {
   width: 100%;
   max-width: 960px;
   visibility: hidden;
-    
 }
 
 .modal__signIn-title {
   margin-left: 32px;
   font-size: 18px;
   font-weight: 800;
-  
 }
 
 /* MODAL OVERLAY OPEN & CLOSE FOR THE 2 FORMS - see JS function toggleModal (type) and handleSubmit(event) */
@@ -561,9 +529,7 @@ body.modal--joinIn .main__wrapper-bg {
   visibility: visible;
 }
 
-
 /* MODAL OVERLAY LOADING & success */
-
 
 .modal__overlay--loading {
   position: absolute;
@@ -602,8 +568,7 @@ body.modal--joinIn .main__wrapper-bg {
 }
 
 .fa-spinner {
-  animation: spinner 500ms infinite linear; 
-  
+  animation: spinner 500ms infinite linear;
 }
 
 @keyframes spinner {
@@ -655,11 +620,10 @@ body.modal--joinIn .main__wrapper-bg {
 
 .feature__header {
   display: flex;
-  justify-content: space-evenly;  
-  align-items: center;   
-  max-width: 960px;  
+  justify-content: space-evenly;
+  align-items: center;
+  max-width: 960px;
   margin: 0 auto;
-  
 }
 
 .feature__modal-exit {
@@ -670,8 +634,6 @@ body.modal--joinIn .main__wrapper-bg {
   font-size: 24px;
   z-index: 100;
 }
-
-
 
 /* Feature Search */
 .feature__search-form--group {
@@ -690,7 +652,7 @@ body.modal--joinIn .main__wrapper-bg {
 }
 
 .feature__search-form--input:hover {
-  border: 2px solid #00B;
+  border: 2px solid #00b;
 }
 
 .feature__search-form--input:focus {
@@ -732,24 +694,19 @@ body.modal--joinIn .main__wrapper-bg {
 .featureResultsInfo {
   display: flex;
   justify-content: center;
-  
 }
-
 
 /* FEATURE MOVIE GRID */
 
 .feature__grid {
-  display: grid;  
+  display: grid;
   grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
   gap: 20px;
   width: 100%;
   max-width: 1200px;
   justify-content: center;
   margin: 20px auto;
-
 }
-
-
 
 .feature-card {
   width: 100%;
@@ -764,7 +721,7 @@ body.modal--joinIn .main__wrapper-bg {
 }
 
 .feature-card:hover {
-   box-shadow: 1px 8px 24px rgba(0, 0, 0, 0.5);
+  box-shadow: 1px 8px 24px rgba(0, 0, 0, 0.5);
 }
 
 .feature-card__title {
@@ -777,7 +734,7 @@ body.modal--joinIn .main__wrapper-bg {
   color: #666;
 }
 
-/* Placeholder for broken images */
+/* PLACEHOLDER FOR BROKEN IMAGES - FEATURE MOVIES 2026 */
 .feature-card__poster-placeholder {
   width: 100%;
   aspect-ratio: 2 / 3;
@@ -909,7 +866,6 @@ footer {
   .feature__search-form--input {
     width: 240px;
   }
-
 }
 
 @media (max-width: 630px) {
@@ -920,7 +876,6 @@ footer {
   .resultsInfo__errorPage {
     margin-top: 8px;
   }
-
 
   .feature__search-form--input {
     width: 208px;
@@ -935,15 +890,14 @@ footer {
   }
 
   .modal__signIn {
-  position: absolute;
-  top: 95%;
+    position: absolute;
+    top: 95%;
   }
 
   .modal__joinIn {
-  position: absolute;
-  top: 95%;
+    position: absolute;
+    top: 95%;
   }
-
 }
 
 @media (max-width: 480px) {
@@ -958,7 +912,6 @@ footer {
   #featureSortSelect {
     width: 72px;
   }
-  
 }
 
 @media (max-width: 464px) {
@@ -966,4 +919,3 @@ footer {
     margin-left: 24px;
   }
 }
-
