@@ -160,7 +160,11 @@ async function getFeatureMovies(featureSearchTerm) {
 function renderFeatureMovies(movies) {
   featureGrid.innerHTML = movies.map(movie => `
     <div class="feature-card">
-      <img class="feature-card__img" src="${movie.Poster}" alt="${movie.Title}">
+      <img class="feature-card__img"
+       src="${movie.Poster}"
+        alt="${movie.Title}"
+        onerror="this.outerHTML='<div class=&quot;feature-card__poster-placeholder&quot;>Movie Poster<br />Not Available</div>'"
+      />
       <h2>${movie.Title}</h2>
       <p>${movie.Year}</p>
     </div>
@@ -303,7 +307,7 @@ document.getElementById('resetButton').addEventListener('click', () => {
 
 
 //THIS PART TARGET THE CLOSE X ICON (.FEATURE__MODAL-EXIT) ON FEATURE__OVERLAY. CLEAR OUT THE featureGrid, featureResultsInfo &  featureSearchForm.
-// THE ORIGINAL HTML STORED IN featureGridDefault & resultsInfoDefault
+// THE ORIGINAL HTML STORED IN featureGridDefault & resultsInfoDefault & sortSelectDefault
 
 const featureGridDefault = document.querySelector("#featureGrid").innerHTML;
 const resultsInfoDefault = document.querySelector("#featureResultsInfo").innerHTML;
