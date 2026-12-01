@@ -198,6 +198,55 @@ main {
   margin: -20px auto 20px;
 }
 
+/* NAV tooltip refresh  */
+
+.search-form__tooltip {
+  position: relative;
+  display: flex;
+  /* justify-self: flex-end; */
+  /* width: 60px;   */
+  top: 12%;
+  
+}
+
+.search-form__tooltip-btn {
+  border-radius: 15px;
+  justify-content: center;
+  display: flex;
+  width: 60px;
+  height: 40px;
+  background-color: transparent;
+  border: none;
+  justify-content: center;
+  align-items: center;
+}
+
+
+.search-form__tooltip-icon {
+  color: black;   
+  display: inline-block;
+  transition: transform 0.2s ease;
+}
+
+.search-form__tooltip-btn:hover .search-form__tooltip-icon {
+  transform: scale(1.2);
+}
+
+.search-form__tooltip-text {
+  position: absolute;
+  opacity: 0;
+  color: black;
+  font-weight: 32px;
+  transition: opacity 0.3s ease;
+  bottom: 87%;
+  font-size: 12px;
+}
+
+.search-form__tooltip:hover .search-form__tooltip-text {
+  opacity: 1;
+}
+
+
 /* line 201 - 231 is for the error page when user misstyped/movie not available */
 .resultsInfo__errorPage {
   position: absolute;
@@ -833,10 +882,22 @@ footer {
   nav {
     grid-template-columns: 1fr;
   }
+
+  .search-form__tooltip {
+    justify-self: center;
+  }
+
+  .search-form__tooltip-text {
+    top: 35%;
+    left: 95%;   
+    
+  }
+
   .logo,
   .search-form {
     grid-column: 1;
   }
+
   .logo {
     justify-self: center;
     margin-bottom: 12px;

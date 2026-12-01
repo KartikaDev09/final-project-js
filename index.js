@@ -304,7 +304,12 @@ document.getElementById('resetButton').addEventListener('click', () => {
   console.log("form has been reset");
 });
 
-
+// this part for refresh icon on NAVBAR
+const navRefreshButton = document.querySelector(".search-form__tooltip-btn");
+ navRefreshButton.addEventListener('click', () => {
+  searchForm.reset();
+  console.log("search form cleared");
+})
 
 //THIS PART TARGET THE CLOSE X ICON (.FEATURE__MODAL-EXIT) ON FEATURE__OVERLAY. CLEAR OUT THE featureGrid, featureResultsInfo &  featureSearchForm.
 // THE ORIGINAL HTML STORED IN featureGridDefault & resultsInfoDefault & sortSelectDefault
