@@ -13,7 +13,7 @@ const featureSearchInput = document.querySelector("#featureSearchInput");
 const featureSortSelect = document.querySelector("#featureSortSelect")
 const featureResultsInfo = document.querySelector("#featureResultsInfo")
 const featureErrorPage = document.querySelector(".featureResultsInfo__errorPage")
-
+const loading = document.querySelector(".movie-loading");
 
 // Edit Search button to reload page on error page
 document.querySelector('.resultsInfo__errorPage--btn').addEventListener('click', () => {
@@ -135,6 +135,7 @@ featureSearchForm.addEventListener("submit", (e) => {
 
 // FETCH FEATURE 2026 MOVIES FROM API
 async function getFeatureMovies(featureSearchTerm) {
+  loading.classList.add("is-visible");
   const response = await fetch(
     `https://www.omdbapi.com/?apikey=${API_KEY}&s=${encodeURIComponent(featureSearchTerm)}&y=2026&type=movie`
   );
@@ -152,6 +153,7 @@ async function getFeatureMovies(featureSearchTerm) {
     featureErrorPage.style.display = "block";
     featureCurrentMovies = [];
   }
+  loading.classList.remove("is-visible");
 }
 
 function renderFeatureMovies(movies) {
