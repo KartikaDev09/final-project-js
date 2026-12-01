@@ -14,6 +14,7 @@ const featureSortSelect = document.querySelector("#featureSortSelect")
 const featureResultsInfo = document.querySelector("#featureResultsInfo")
 const featureErrorPage = document.querySelector(".featureResultsInfo__errorPage")
 
+
 // Edit Search button to reload page on error page
 document.querySelector('.resultsInfo__errorPage--btn').addEventListener('click', () => {
   window.location.reload();
@@ -303,19 +304,17 @@ document.getElementById('resetButton').addEventListener('click', () => {
 
 const featureGridDefault = document.querySelector("#featureGrid").innerHTML;
 const resultsInfoDefault = document.querySelector("#featureResultsInfo").innerHTML;
-const sortSelectDefault = document.querySelector("#featureSortSelect").innerHTML
-
+const sortSelectDefault = document.querySelector("#featureSortSelect").innerHTML;
 
 document.addEventListener('click',(event) => {
   if(event.target.closest(".feature__modal-exit")) {
    document.querySelectorAll('.feature__search-form').forEach(form => {
-    form.reset()
-  
-    ;
+    form.reset();  
+    
   featureGrid.innerHTML = featureGridDefault;
   featureResultsInfo.innerHTML = resultsInfoDefault;
   featureSortSelect.innerHTML = sortSelectDefault; 
-  
+   
   
    });
 

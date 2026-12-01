@@ -867,6 +867,10 @@ footer {
 
 }
 
+@media (max-width: 585px) {
+  
+}
+
 @media (max-width: 480px) {
   .cta__row {
     flex-direction: column;
