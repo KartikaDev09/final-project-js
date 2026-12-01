@@ -842,9 +842,30 @@ footer {
   }
 }
 
+@media (max-width: 754px) {
+  .featureResultsInfo__errorPage {
+    margin-top: 24px;
+  }
+
+  .resultsInfo__errorPage {
+    margin-top: 24px;
+  }
+
+
+}
+
 @media (max-width: 630px) {
+  .featureResultsInfo__errorPage {
+    margin-top: 8px;
+  }
+
+  .resultsInfo__errorPage {
+    margin-top: 8px;
+  }
+
+
   .feature__search-form--input {
-    width: 224px;
+    width: 208px;
   }
 
   .feature__header {
@@ -852,7 +873,7 @@ footer {
   }
 
   .feature__header-title {
-    font-size: 18px;
+    font-size: 24px;
   }
 
   .modal__signIn {
@@ -867,10 +888,6 @@ footer {
 
 }
 
-@media (max-width: 585px) {
-  
-}
-
 @media (max-width: 480px) {
   .cta__row {
     flex-direction: column;
@@ -883,7 +900,12 @@ footer {
   #featureSortSelect {
     width: 72px;
   }
-
   
+}
+
+@media (max-width: 464px) {
+  #sortSelectLabel {
+    margin-left: 24px;
+  }
 }
 
